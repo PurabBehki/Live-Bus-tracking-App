@@ -1,15 +1,22 @@
 import { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
 import Navbar from "./navbar";
 import API from "../services/api";
 import MapView from "./mapview";
 
 function FleetMonitoring() {
+  const { id } = useParams();
   const [buses, setBuses] = useState([]);
   const [selectedBus, setSelectedBus] = useState(null);
   console.log(selectedBus);
   useEffect(() => {
-    API.get("/bus").then((res) => { setBuses(res.data); }).catch((err) => { console.log(err); });
-  }, []);
+    API.get("/bus")
+      .then((res) => {
+        setBuses(res.data);
+        setSelectedBus(id ? res.data.find((bus) => bus._id === id) || null : null);
+      })
+      .catch((err) => { console.log(err); });
+  }, [id]);
   return (
     <div className="app-container">
       <Navbar />

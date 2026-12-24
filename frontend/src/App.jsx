@@ -3,9 +3,8 @@ import "./global.css";
 import LoginSignup from "./pages/login_signup";
 import Passenger from "./pages/passenger";
 import About from "./components/about";
-import Tracking from "./components/fleetmonitoring";
 import BookTicket from "./components/bookTicket";
-import BusTickets from "./components/busTickets";
+import BusTickets from "./components/BusTickets";
 import FleetMonitoring from "./components/fleetMonitoring";
 import Profile from "./components/profile";
 import Driver from "./components/driver";
@@ -17,7 +16,7 @@ function App() {
         <Route path="/" element={<LoginSignup/>} />
         <Route path="/driver" element={<Driver />} />
         <Route path="/passenger" element={<Passenger/>}/>
-        <Route path="/tracking/:id" element={<Tracking/>} />
+        <Route path="/tracking/:id" element={<FleetMonitoring/>} />
         <Route path="/fleet" element={<FleetMonitoring/>}/>
         <Route path="/profile" element={<Profile/>}/>
         <Route path="/about" element={<About/>}/>

@@ -1,4 +1,3 @@
-import React from "react";
 import "./login_signup.css"
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -20,8 +19,16 @@ const LoginSignup=() =>{
                 const res=await API.post("/user/login",{ email:formData.email, password: formData.password,});
                 console.log("LOGIN RESPONSE:", res.data);
                 localStorage.setItem( "token", res.data.token);
+                localStorage.setItem("user", JSON.stringify({
+                    name: res.data.user.name,
+                    email: res.data.user.email,
+                }));
                 navigate("/passenger");
             }else {const res = await API.post("/user/signup",{name:formData.name,email: formData.email, password:formData.password,});
+                localStorage.setItem("user", JSON.stringify({
+                    name: res.data.name,
+                    email: res.data.email,
+                }));
                 alert("Signup Successful");
                 navigate("/passenger");
             }

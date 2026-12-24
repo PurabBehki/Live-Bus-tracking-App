@@ -12,30 +12,31 @@ function BookTicket() {
         setBus(res.data);
       });
   },[id]);
-  const handleBooking = async () => {console.log("handleBooking started");
-  try {
-    const user = JSON.parse(localStorage.getItem("user"));
-    console.log("User:", user);
-    console.log("Bus:", bus);
-    const res=await API.post("/booking", {
-      ticketNumber: "TKT" + Date.now(),
-      userName: user.name,
-      email: user.email,
-      busId: bus._id,
-      busNumber: bus.busNumber,
-      source: bus.source,
-      destination: bus.destination,
-      seats,
-      fare: bus.fare,
-      totalAmount: seats * bus.fare,
-    });
-    console.log("Booking Success:", res.data);
-    alert("Ticket Booked Successfully");
-  } catch (error) {
-    console.log("Booking Error:", error);
-    console.log("Response:", error.response?.data);
-  }
-};
+  const handleBooking = async () => {
+    try {
+      const user = JSON.parse(localStorage.getItem("user") || "null");
+      if (!user?.email) {
+        throw new Error("Please sign in before booking a ticket.");
+      }
+      const res = await API.post("/booking", {
+        ticketNumber: "TKT" + Date.now(),
+        userName: user.name,
+        email: user.email,
+        busId: bus._id,
+        busNumber: bus.busNumber,
+        source: bus.source,
+        destination: bus.destination,
+        seats,
+        fare: bus.fare,
+        totalAmount: seats * bus.fare,
+      });
+      console.log("Booking Success:", res.data);
+      alert("Ticket Booked Successfully");
+    } catch (error) {
+      console.error("Booking Error:", error);
+      alert(error.response?.data?.message || error.message || "Unable to book ticket.");
+    }
+  };
   if(!bus){
     return <h2>Loading...</h2>;
   }
@@ -60,7 +61,7 @@ function BookTicket() {
         <div className="book-ticket-total">
           <h3>Total: ₹{seats * bus.fare}</h3>
         </div>
-        <button className="btn" onClick={() => { alert("Button clicked");handleBooking(); }} >Confirm Booking </button>
+        <button className="btn" onClick={handleBooking}>Confirm Booking</button>
       </div>
     </div>
   );

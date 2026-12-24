@@ -12,11 +12,9 @@ import bus4 from "./images/bus4.jpg"
 
 function Passenger() {
   const [buses, setBuses] = useState([]);
-
-  const scrollToTop = () => {
+  const scrollToTop=()=>{
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
-
   return (
     <div className="app-container">
       <Navbar />

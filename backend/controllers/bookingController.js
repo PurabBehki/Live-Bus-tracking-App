@@ -1,11 +1,11 @@
-const Booking = require("../models/Booking");
+const Booking =require("../models/booking");
 
-const getBookings = async (req, res) => {
-  try {
-    const { email } = req.query;
+const getBookings = async(req, res) => {
+  try{
+    const {email}=req.query;
     const bookings = await Booking.find({ email });
     res.status(200).json(bookings);
-  } catch (error) {
+  }catch (error) {
     res.status(500).json({
       message: error.message,
     });
