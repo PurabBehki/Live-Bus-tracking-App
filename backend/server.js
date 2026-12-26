@@ -12,7 +12,6 @@ app.use(cors());
 app.use(express.json());
 
 connectDB();
-console.log(process.env.JWT_SECRET);
 app.use("/bus", busRoutes);
 app.use("/user", userRoutes);
 app.use("/booking",bookingRoutes);

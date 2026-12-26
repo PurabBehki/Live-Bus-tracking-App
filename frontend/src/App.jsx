@@ -5,7 +5,7 @@ import Passenger from "./pages/passenger";
 import About from "./components/about";
 import BookTicket from "./components/bookTicket";
 import BusTickets from "./components/BusTickets";
-import FleetMonitoring from "./components/fleetMonitoring";
+import FleetMonitoring from "./components/FleetMonitoring";
 import Profile from "./components/profile";
 import Driver from "./components/driver";
 

@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect,useRef } from "react";
 import API from "../services/api";
 import "./driver.css";
 
@@ -7,6 +7,14 @@ function Driver() {
   const [tracking, setTracking] =useState(false);
   const [currentLocation, setCurrentLocation] = useState(null);
   const [error, setError] =useState("");
+  const watchId=useRef(null);
+  useEffect(()=>{
+    return ()=>{
+      if(watchId.current!==null){
+        navigator.geolocation.clearWatch(watchId.current);
+      }
+    };
+  },[]);
   const startTracking = () => {
     if (!busId) {
       setError("Please enter a valid Bus ID");
@@ -14,7 +22,7 @@ function Driver() {
     }
     setError("");
     setTracking(true);
-    navigator.geolocation.watchPosition(
+    watchId.current=navigator.geolocation.watchPosition(
       async (position) => {
         const latitude = position.coords.latitude;
         const longitude = position.coords.longitude;
@@ -53,6 +61,10 @@ function Driver() {
     );
   };
   const stopTracking = () => {
+    if(watchId.current!==null){
+      navigator.geolocation.clearWatch(watchId.current);
+      watchId.current=null;
+    }
     setTracking(false);
     setCurrentLocation(null);
     setError("");
