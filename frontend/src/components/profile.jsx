@@ -12,7 +12,7 @@ function Profile() {
         return <h2>Please Login</h2>;
     }
     const handleLogout = () => {
-        localStorage.removeItem("user");
+        localStorage.removeItem("token");
         window.location.href = "/";
     };
     return (
