@@ -14,9 +14,7 @@ function BusTickets(){
                     setError("Please sign in to view your tickets.");
                     return;
                 }
-                const res = await API.get("/booking", {
-                    params: { email: user.email },
-                });
+                const res = await API.get("/booking");
                 setTickets(res.data);
             } catch (err) {
                 console.error("Failed to load tickets:", err);
