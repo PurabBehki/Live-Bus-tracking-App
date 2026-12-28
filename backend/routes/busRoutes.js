@@ -9,9 +9,10 @@ const {
   getBusById
 } = require("../controllers/busController");
 
-router.post("/", createBus);
+const {auth,driverOnly}=require("../middleware/auth");
+router.post("/",auth,driverOnly,createBus);
 router.get("/", getBuses);
 router.get("/search", searchBus);
 router.get("/:id", getBusById);
-router.put("/:id",updateBus);
+router.put("/:id",auth,driverOnly,updateBus);
 module.exports = router;

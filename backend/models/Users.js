@@ -10,6 +10,11 @@ const userSchema = new mongoose.Schema({
     required: true,
     unique: true,
   },
+  role:{
+    type: String,
+    enum:["passenger","driver"],
+    default:"passenger"
+  },
   password: {
     type: String,
     required:true,
