@@ -1,4 +1,5 @@
 import { useState, useEffect,useRef } from "react";
+import { Navigate } from "react-router-dom";
 import API from "../services/api";
 import "./driver.css";
 
@@ -69,10 +70,18 @@ function Driver() {
     setCurrentLocation(null);
     setError("");
   };
+  const user = JSON.parse(localStorage.getItem("user") || "null");
+  if (user?.role !== "driver") return <Navigate to="/" replace />;
   return (
     <div className="driver-container">
       <div className="driver-card">
         <h1>🚌 Driver Control Panel</h1>
+        <button className="track-btn" onClick={() => {
+              localStorage.clear();
+               window.location.href = "/";
+          }}>
+        Logout
+      </button>
         <div className="driver-form">
           <div className="form-group">
             <label htmlFor="busId">Bus ID</label>

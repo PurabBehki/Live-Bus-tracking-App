@@ -17,24 +17,18 @@ const LoginSignup=() =>{
     const handleSubmit = async() => {
         try { if(isLogin) {
                 const res=await API.post("/user/login",{ email:formData.email, password: formData.password,});
-                console.log("LOGIN RESPONSE:", res.data);
                 localStorage.setItem( "token", res.data.token);
-                localStorage.setItem("user", JSON.stringify({
-                    name: res.data.user.name,
-                    email: res.data.user.email,
-                }));
-                navigate("/passenger");
-            }else {const res = await API.post("/user/signup",{name:formData.name,email: formData.email, password:formData.password,});
-                localStorage.setItem("user", JSON.stringify({
-                    name: res.data.name,
-                    email: res.data.email,
-                }));
-                alert("Signup Successful");
-                navigate("/passenger");
+                localStorage.setItem("user", JSON.stringify(res.data.user));
+                navigate(res.data.user.role === "driver" ? "/driver" : "/passenger");
+            }
+            else {const res = await API.post("/user/signup",{name:formData.name,email: formData.email, password:formData.password,});
+                alert("Signup Successful,please login");
+                setMode("login");
             }
         }catch(error) {
             alert( error.response?.data?.message || "Something went wrong" );
-            console.log(error);}
+            console.log(error);
+        }
     };
     return(
         <div className="main_container">
