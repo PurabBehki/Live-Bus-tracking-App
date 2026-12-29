@@ -4,10 +4,10 @@ import API from "../services/api";
 import "./driver.css";
 
 function Driver() {
-  const [busId, setBusId] =useState("");
   const [tracking, setTracking] =useState(false);
   const [currentLocation, setCurrentLocation] = useState(null);
   const [error, setError] =useState("");
+  const [busId] = useState(()=> JSON.parse(localStorage.getItem("user") || "null")?.assignedBus || "");
   const watchId=useRef(null);
   useEffect(()=>{
     return ()=>{
@@ -85,15 +85,7 @@ function Driver() {
         <div className="driver-form">
           <div className="form-group">
             <label htmlFor="busId">Bus ID</label>
-            <input
-              id="busId"
-              type="text"
-              placeholder="Enter your bus ID"
-              value={busId}
-              onChange={(e) => setBusId(e.target.value)}
-              disabled={tracking}
-              className="bus-input"
-            />
+            <p>{busId || "No bus assigned. Contact the admin."}</p>
           </div>
           {error && <div className="error-box">{error}</div>}
           <div className="button-group">

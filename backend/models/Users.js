@@ -19,6 +19,10 @@ const userSchema = new mongoose.Schema({
     type: String,
     required:true,
   },
+  assignedBus:{
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "Bus",
+  },
 }, {
   timestamps: true,
 });

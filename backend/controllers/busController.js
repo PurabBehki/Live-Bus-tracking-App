@@ -53,13 +53,20 @@ const searchBus = async(req, res) => {
     }
 };
 
-const updateBus = async(req, res) => {
+const updateBus = async (req, res) => {
   try {
-    const updatedBus = await Bus.findByIdAndUpdate(req.params.id,req.body,{ new: true });
-      res.status(200).json(updatedBus);
+    if (req.user.assignedBus?.toString() !== req.params.id) {
+      return res.status(403).json({ message: "This is not your bus" });
     }
-    catch (error) {
-    res.status(500).json({message: error.message});
+    const { latitude, longitude, currentStop } = req.body;
+    const updatedBus = await Bus.findByIdAndUpdate(
+      req.params.id,
+      { latitude, longitude, currentStop },
+      { new: true }
+    );
+    res.status(200).json(updatedBus);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
   }
 };
 module.exports={
